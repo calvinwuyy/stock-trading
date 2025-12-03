@@ -130,4 +130,3 @@ Users can:
 git clone https://github.com/calvinwuyy/stock-trading.git
 cd stock-trading
 ```
-# stock-trading
