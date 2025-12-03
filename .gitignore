@@ -1,0 +1,13 @@
+# Node
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Java / Maven
+backend/target/
+
+# MacOS
+.DS_Store
+
+# Env
+*.env
