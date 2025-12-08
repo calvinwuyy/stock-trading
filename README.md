@@ -1,132 +1,58 @@
-# Stock Trading Portfolio Demo
+# Stock Trading Demo — Learning Skeleton
 
-A fullstack stock trading dashboard designed to **showcase end-to-end software development skills**, from frontend to backend, testing, and deployment. This project is intended as a **portfolio piece** for demonstrating fullstack capabilities to potential employers.
+This repository was reset to a minimal structure so you can learn by building each piece yourself. You’ll implement the app through guided exercises in small, verifiable steps.
 
----
+## What’s here now
+- `frontend/` and `backend/` are empty (with README placeholders).
+- `exercises/` contains step-by-step guides for building the app from scratch.
 
-## **Project Overview**
+## How to use this repo
+1. Start with `exercises/00-cli-and-git` to tighten your CLI/Git workflow.
+2. Do `exercises/01-frontend-setup` to create a minimal Next.js app.
+3. Do `exercises/02-backend-setup` to scaffold a Spring Boot REST API.
+4. Do `exercises/03-database-and-migrations` to add Postgres + Flyway.
+5. Do `exercises/04-compose-and-env` to run the stack locally with Compose.
+6. Do `exercises/05-testing` to add unit/integration/e2e tests.
+7. Do `exercises/06-vertical-slice-portfolio` to ship a full end-to-end feature.
 
-Users can:
+Each exercise has:
+- Clear goal and tasks
+- Copy-pasteable commands
+- Questions to check your understanding
 
-- View live stock prices and track their portfolio
-- “Buy” and “Sell” stocks
-- See real-time notifications for price changes and portfolio updates
-- Admins can simulate market events (price jumps, news)
-- Multi-language support (English / Chinese)
-
-**Tech stack includes:**
-
-- Frontend: React, Next.js, TypeScript, Storybook, Redux/Zustand, i18n
-- Backend: Spring Boot, PostgreSQL, GraphQL with subscriptions, JWT authentication
-- DevOps: Docker, GitHub Actions / Jenkins, CI/CD pipeline, Deployment to Vercel + AWS/GCP
-- Testing: Jest + React Testing Library (frontend), JUnit + Mockito (backend)
-- Optional enhancements: Historical charts, Leaderboard, PWA
-
----
-
-## **Development Roadmap**
-
-### **Phase 1 – Core MVP**
-
-**Backend**
-
-- Spring Boot + PostgreSQL setup
-- Database tables: Users, Stocks, Transactions
-- User registration & JWT authentication
-- GraphQL API: query stocks, portfolio, transactions; mutations for buy/sell
-- TDD: portfolio calculation, order validation, stock price update
-
-**Frontend**
-
-- Next.js + TypeScript
-- Storybook for components: StockCard, PortfolioTable, BuySellForm, NotificationToast
-- Basic dashboard: list stocks, show portfolio totals
-- Buy/Sell forms with validation
-- i18n setup (English + Chinese)
-- TDD: form validation, portfolio component tests
+## Tips for success
+- Make small commits and write useful messages.
+- Keep a terminal open for lint/test/watch commands.
+- Don’t copy code mindlessly—type it and predict the outcome first.
 
 ---
 
-### **Phase 2 – Real-Time Updates**
+## **Reboot Scope & Success Criteria**
 
-**Backend**
+This reboot focuses on building senior-level habits by shipping thin, testable vertical slices end-to-end. We will intentionally reduce scope and add sophistication incrementally.
 
-- GraphQL Subscriptions / WebSockets for:
-  - Stock price updates
-  - Order status updates
-- TDD for subscription handlers
+- Goals:
+  - Implement a minimal portfolio app: list holdings, place buy/sell orders, view transaction history.
+  - Ship each slice with unit, integration, and (eventually) e2e tests.
+  - Use Docker Compose for local dev; keep CI green with lint + tests.
+- Non-Goals (for now):
+  - Live market integrations, real brokerage execution, multi-tenant auth, complex pricing engines.
+  - Production K8s, cloud IaC; we’ll keep Compose-based local infra for learning.
 
-**Frontend**
+### Demo Scenario
 
-- Subscribe to GraphQL events for real-time updates
-- Display live notifications
+1. User visits the dashboard and sees their current holdings (symbol, shares, avg price).
+2. User places a BUY for a symbol and quantity; holdings update accordingly.
+3. User views transaction history to confirm the recorded trade.
 
----
+### Success Criteria
 
-### **Phase 3 – Admin Panel & Market Events**
+- Backend: `GET /api/portfolio/{userId}`, `POST /api/orders`, `GET /api/transactions/{userId}` work against Postgres with Testcontainers integration tests.
+- Frontend: Dashboard renders holdings and a simple Buy/Sell form with validation and loading/empty states.
+- CI: Lint + unit tests pass; integration tests run in CI using Testcontainers; e2e added after Slice 2.
 
-**Backend**
+### Next Steps (Vertical Slices)
 
-- Admin authentication (role-based JWT)
-- Admin mutations: add/remove stocks, trigger market events (price jumps, news)
-- TDD for admin mutation logic
-
-**Frontend**
-
-- Admin dashboard
-  - Manage stocks
-  - Trigger market events
-  - Display recent news/events
-- Reuse Storybook components
-
----
-
-### **Phase 4 – Polishing & DevOps**
-
-- Frontend: responsive design, linting, Storybook documentation
-- Backend: API documentation (Swagger / GraphQL Playground), logging
-- CI/CD: Dockerize frontend + backend + DB, GitHub Actions / Jenkins pipeline
-- Deployment: Vercel (frontend), AWS/GCP (backend)
-- Optional monitoring/logging
-
----
-
-### **Phase 5 – Optional Enhancements**
-
-- Historical charts & portfolio performance
-- Leaderboard for top portfolios
-- Web push notifications for price alerts
-- PWA support for mobile
-- Extra language support
-
----
-
-## **Skills Demonstrated**
-
-- Frontend: React, Next.js, TypeScript, Storybook, Redux/Zustand, i18n, TDD, responsive design
-- Backend: Spring Boot, GraphQL with subscriptions, JWT auth, PostgreSQL, TDD, API documentation
-- Real-time: WebSockets, GraphQL Subscriptions
-- DevOps: Docker, CI/CD pipelines, Deployment, Logging/Monitoring
-- Testing: Jest + React Testing Library, JUnit + Mockito
-- Best practices: Linting, Formatting, Security, Error Handling, Component Reusability
-
----
-
-## **Getting Started**
-
-### Prerequisites
-
-- Node.js, npm/yarn
-- Java 17+
-- PostgreSQL
-- Docker (optional for local dev)
-- IDE: VSCode / IntelliJ recommended
-
-### Setup
-
-1. Clone the repo
-
-```bash
-git clone https://github.com/calvinwuyy/stock-trading.git
-cd stock-trading
-```
+1. Slice 1 – List Portfolio: schema, repository/service, REST endpoint, frontend table, tests.
+2. Slice 2 – Place Order: endpoint, validation, atomic update of holdings, UI form, tests.
+3. Slice 3 – History + Observability: transactions endpoint, basic metrics and healthchecks, e2e.
