@@ -3,10 +3,12 @@
 This repository was reset to a minimal structure so you can learn by building each piece yourself. You’ll implement the app through guided exercises in small, verifiable steps.
 
 ## What’s here now
+
 - `frontend/` and `backend/` are empty (with README placeholders).
 - `exercises/` contains step-by-step guides for building the app from scratch.
 
 ## How to use this repo
+
 1. Start with `exercises/00-cli-and-git` to tighten your CLI/Git workflow.
 2. Do `exercises/01-frontend-setup` to create a minimal Next.js app.
 3. Do `exercises/02-backend-setup` to scaffold a Spring Boot REST API.
@@ -16,11 +18,13 @@ This repository was reset to a minimal structure so you can learn by building ea
 7. Do `exercises/06-vertical-slice-portfolio` to ship a full end-to-end feature.
 
 Each exercise has:
+
 - Clear goal and tasks
 - Copy-pasteable commands
 - Questions to check your understanding
 
 ## Tips for success
+
 - Make small commits and write useful messages.
 - Keep a terminal open for lint/test/watch commands.
 - Don’t copy code mindlessly—type it and predict the outcome first.
